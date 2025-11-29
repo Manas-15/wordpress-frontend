@@ -1,0 +1,22 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:html -->
+<?php
+$video_slug = get_query_var('video_slug', '');
+global $wpdb;
+
+$table_name = $wpdb->prefix . 'desikahani_videos';
+$video = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE slug = %s", $video_slug));
+
+if ($video) {
+    echo '<h1>' . esc_html($video->title) . '</h1>';
+    echo '<video width="800" controls>
+            <source src="' . esc_url($video->link) . '" type="video/mp4">
+          </video>';
+} else {
+    echo '<p>Video not found.</p>';
+}
+?>
+<!-- /wp:html -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

@@ -1,0 +1,275 @@
+0000.001 (0) Opened log file at time: Mon, 24 Nov 2025 18:00:08 +0000 on http://localhost:8080/myvideosite
+0000.034 (0) UpdraftPlus WordPress backup plugin (https://updraftplus.com): 1.25.9 WP: 6.8.3 PHP: 8.2.12 (apache2handler, Windows NT DESKTOP-IMLCGV8 10.0 build 26200 (Windows 11) AMD64) MySQL: 10.4.32-MariaDB (max packet size=1048576) WPLANG: en_US Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12 safe_mode: 0 max_execution_time: 900 memory_limit: 512M (used: 52.9M | 56M) multisite: N openssl: OpenSSL 3.0.11 19 Sep 2023 mcrypt: N LANG:  WP Proxy: disabled ZipArchive::addFile: N
+0000.039 (0) Free space on disk containing Updraft's temporary directory: 152352.6 MB
+0000.049 (0) Tasks: Backup files: 1 (schedule: unset) Backup DB: 1 (schedule: unset)
+0000.084 (0) Semaphore (fd, wp_options) being initialised
+0000.101 (0) Requesting semaphore lock (fd) (apparently not via scheduler)
+0000.114 (0) Set semaphore last lock (fd) time to 2025-11-24 18:00:08
+0000.119 (0) Semaphore lock (fd) complete
+0000.134 (0) Backup run: resumption=0, nonce=bff8c8332e46, file_nonce=bff8c8332e46 begun at=1764007208 (0s ago), job type=backup
+0000.143 (0) Scheduling a resumption (1) after 300 seconds (1764007508) in case this run gets aborted
+0000.222 (0) Checking if we have a zip executable available
+0000.233 (0) Zip engine: ZipArchive (a.k.a. php-zip) is not available or is disabled (will use PclZip (much slower) if needed)
+0000.238 (0) Creation of backups of directories: beginning
+0000.252 (0) Beginning creation of dump of plugins (split every: 400 MB)
+0002.608 (0) Total entities for the zip file: 824 directories, 4041 files (0 skipped as non-modified), 94.9 MB
+0002.614 (0) Only one archive required (UpdraftPlus_PclZip) - will attempt to do in single operation (data: 97173.6 KB, split: 409600 KB)
+0002.840 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 100 files added (on-disk size: 0 KB)
+0002.897 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 200 files added (on-disk size: 0 KB)
+0002.947 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 300 files added (on-disk size: 0 KB)
+0003.006 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 400 files added (on-disk size: 0 KB)
+0003.078 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 500 files added (on-disk size: 0 KB)
+0003.136 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 600 files added (on-disk size: 0 KB)
+0003.196 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 700 files added (on-disk size: 0 KB)
+0003.254 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 800 files added (on-disk size: 0 KB)
+0003.308 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 900 files added (on-disk size: 0 KB)
+0003.369 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1000 files added (on-disk size: 0 KB)
+0003.425 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1100 files added (on-disk size: 0 KB)
+0003.487 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1200 files added (on-disk size: 0 KB)
+0003.548 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1300 files added (on-disk size: 0 KB)
+0003.603 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1400 files added (on-disk size: 0 KB)
+0003.666 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1500 files added (on-disk size: 0 KB)
+0003.729 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1600 files added (on-disk size: 0 KB)
+0003.789 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1700 files added (on-disk size: 0 KB)
+0003.859 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1800 files added (on-disk size: 0 KB)
+0003.928 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 1900 files added (on-disk size: 0 KB)
+0004.005 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2000 files added (on-disk size: 0 KB)
+0004.067 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2100 files added (on-disk size: 0 KB)
+0004.127 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2200 files added (on-disk size: 0 KB)
+0004.205 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2300 files added (on-disk size: 0 KB)
+0004.274 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2400 files added (on-disk size: 0 KB)
+0004.337 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2500 files added (on-disk size: 0 KB)
+0004.403 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2600 files added (on-disk size: 0 KB)
+0004.460 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2700 files added (on-disk size: 0 KB)
+0004.521 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2800 files added (on-disk size: 0 KB)
+0004.586 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 2900 files added (on-disk size: 0 KB)
+0004.647 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3000 files added (on-disk size: 0 KB)
+0004.704 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3100 files added (on-disk size: 0 KB)
+0004.766 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3200 files added (on-disk size: 0 KB)
+0004.827 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3300 files added (on-disk size: 0 KB)
+0004.893 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3400 files added (on-disk size: 0 KB)
+0004.947 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3500 files added (on-disk size: 0 KB)
+0005.013 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3600 files added (on-disk size: 0 KB)
+0005.071 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3700 files added (on-disk size: 0 KB)
+0005.127 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3800 files added (on-disk size: 0 KB)
+0005.186 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 3900 files added (on-disk size: 0 KB)
+0005.243 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.tmp: 4000 files added (on-disk size: 0 KB)
+0250.666 (0) Creating zip file manifest (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.list-temp.tmp)
+0250.685 (0) Successfully created zip file manifest (size: 331779)
+0250.917 (0) Created plugins zip (0) - 25899.5 KB in 250.7 s (103.3 KB/s) (sha1: dbd2a77b1f98eeb9d88ce9443de68dd1321e766a, sha256: 2eb43b8d80cf86436c11a0bd2796c2f6e8b283a6f4b8db6af9f2ae655d534be4)
+0250.929 (0) Cloud backup selection (1/1): none with instance (1/1) (last)
+0250.932 (0) No remote despatch: user chose no remote backup service
+0250.936 (0) Recording as successfully uploaded: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip
+0250.942 (0) Deleting zip manifest (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip.list.tmp)
+0250.951 (0) Retain: beginning examination of existing backup sets; user setting: retain_files=2, retain_db=2
+0250.954 (0) Number of backup sets in history: 0; groups (db): 1
+0250.957 (0) Number of backup sets in history: 0; groups (files): 1
+0250.961 (0) Retain: saving new backup history (sets now: 0) and finishing retain operation
+0250.980 (0) Beginning creation of dump of themes (split every: 400 MB)
+0251.049 (0) Total entities for the zip file: 47 directories, 393 files (0 skipped as non-modified), 13.6 MB
+0251.052 (0) Only one archive required (UpdraftPlus_PclZip) - will attempt to do in single operation (data: 13894.5 KB, split: 409600 KB)
+0251.064 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-themes.zip.tmp: 100 files added (on-disk size: 0 KB)
+0251.082 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-themes.zip.tmp: 200 files added (on-disk size: 0 KB)
+0251.097 (0) Zip: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-themes.zip.tmp: 300 files added (on-disk size: 0 KB)
+0261.175 (0) The scheduled resumption is within 45 seconds - will reschedule
+0261.183 (0) Rescheduling resumption 1: moving to 345 seconds from now (1764007814)
+0261.194 (0) To decrease the likelihood of overlaps, increasing resumption interval to: 300 + 45 = 345
+0261.205 (0) Creating zip file manifest (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-themes.zip.list-temp.tmp)
+0261.212 (0) Successfully created zip file manifest (size: 28002)
+0261.323 (0) Created themes zip (0) - 12875 KB in 10.3 s (1245.7 KB/s) (sha1: b85a5449ec76a4d03163ee28ddb36d648e67be0d, sha256: 33a285bec9d25f004d7ac36510a6f2b90e76f541395a616dbde16cebe1ab3a2a)
+0261.334 (0) Cloud backup selection (1/1): none with instance (1/1) (last)
+0261.337 (0) No remote despatch: user chose no remote backup service
+0261.340 (0) Recording as successfully uploaded: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-themes.zip
+0261.346 (0) Deleting zip manifest (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-themes.zip.list.tmp)
+0261.355 (0) Retain: beginning examination of existing backup sets; user setting: retain_files=2, retain_db=2
+0261.364 (0) Number of backup sets in history: 0; groups (db): 1
+0261.368 (0) Number of backup sets in history: 0; groups (files): 1
+0261.371 (0) Retain: saving new backup history (sets now: 0) and finishing retain operation
+0261.390 (0) Exclusion option setting (uploads): backup*,*backups,backwpup*,wp-clone,snapshots,wp-staging
+0261.393 (0) Looking for candidates to backup in: D:\xampp\htdocs\myvideosite/wp-content/uploads
+0261.397 (0) finding files: 2025: adding to list (1)
+0261.401 (0) finding files: elementor: adding to list (2)
+0261.405 (0) Beginning creation of dump of uploads (split every: 400 MB)
+0261.413 (0) Total entities for the zip file: 4 directories, 1 files (0 skipped as non-modified), 2.1 MB
+0261.416 (0) Only one archive required (UpdraftPlus_PclZip) - will attempt to do in single operation (data: 2161.5 KB, split: 409600 KB)
+0261.609 (0) Creating zip file manifest (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-uploads.zip.list-temp.tmp)
+0261.614 (0) Successfully created zip file manifest (size: 100)
+0261.657 (0) Created uploads zip (0) - 2129.6 KB in 0.2 s (8701.7 KB/s) (sha1: 5ca04d84d69bb3485481edc0bd4f06ad943fc87f, sha256: ad23ef0bc5434b10e926cff769cb86575951c0e8e6ececeee759af07edfa2f75)
+0261.671 (0) Cloud backup selection (1/1): none with instance (1/1) (last)
+0261.674 (0) No remote despatch: user chose no remote backup service
+0261.678 (0) Recording as successfully uploaded: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-uploads.zip
+0261.686 (0) Deleting zip manifest (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-uploads.zip.list.tmp)
+0261.695 (0) Retain: beginning examination of existing backup sets; user setting: retain_files=2, retain_db=2
+0261.701 (0) Number of backup sets in history: 0; groups (db): 1
+0261.705 (0) Number of backup sets in history: 0; groups (files): 1
+0261.708 (0) Retain: saving new backup history (sets now: 0) and finishing retain operation
+0261.721 (0) No backup of mu-plugins: excluded by user's options
+0261.728 (0) Beginning backup of other directories found in the content directory (index: 0)
+0261.732 (0) Exclusion option setting (others): upgrade,cache,updraft,backup*,*backups,mysql.sql,debug.log
+0261.736 (0) Looking for candidates to backup in: D:\xampp\htdocs\myvideosite/wp-content
+0261.741 (0) finding files: index.php: adding to list (1)
+0261.745 (0) finding files: plugins: skipping: this is the plugins directory
+0261.749 (0) finding files: themes: skipping: this is the themes directory
+0261.753 (0) finding files: updraft: skipping: this is the updraft directory
+0261.757 (0) finding files: upgrade: skipping: excluded by options
+0261.761 (0) finding files: uploads: skipping: this is the uploads directory
+0261.772 (0) Total entities for the zip file: 0 directories, 1 files (0 skipped as non-modified), 0 MB
+0261.775 (0) Only one archive required (UpdraftPlus_PclZip) - will attempt to do in single operation (data: 0 KB, split: 409600 KB)
+0261.799 (0) Creating zip file manifest (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-others.zip.list-temp.tmp)
+0261.804 (0) Successfully created zip file manifest (size: 43)
+0261.819 (0) Created others zip (0) - 0.1 KB in 0 s (3 KB/s) (sha1: 2e0ccb5ae8b7e7c2b549132beb9f9b91070966f4, sha256: fc90202772e3865f0e116dbfc52a2a0ce20ca633b43fffeb0074cf8f40589a9f)
+0261.830 (0) Cloud backup selection (1/1): none with instance (1/1) (last)
+0261.833 (0) No remote despatch: user chose no remote backup service
+0261.837 (0) Recording as successfully uploaded: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-others.zip
+0261.844 (0) Deleting zip manifest (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-others.zip.list.tmp)
+0261.852 (0) Retain: beginning examination of existing backup sets; user setting: retain_files=2, retain_db=2
+0261.856 (0) Number of backup sets in history: 0; groups (db): 1
+0261.859 (0) Number of backup sets in history: 0; groups (files): 1
+0261.862 (0) Retain: saving new backup history (sets now: 0) and finishing retain operation
+0261.888 (0) Saving backup status to database (elements: 8)
+0261.896 (0) Beginning creation of database dump (WordPress DB)
+0261.901 (0) SQL compatibility mode is: NO_ZERO_IN_DATE,NO_ENGINE_SUBSTITUTION
+0261.946 (0) Table wp_options: Total expected rows (via COUNT): 232
+0261.949 (0) Table is relatively small; fetch_rows will thus be: 250 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.003 (0) Table wp_options: Rows added in this batch (next record: 429): 228 (uncompressed bytes in this segment=1302961) in 0.08 seconds
+0262.020 (0) Table wp_options: finishing file(s) (2, 268.3 KB)
+0262.031 (0) Table wp_users: Total expected rows (via COUNT): 1
+0262.034 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.040 (0) Table wp_users: Rows added in this batch (next record: 1): 1 (uncompressed bytes in this segment=1200) in 0.01 seconds
+0262.052 (0) Table wp_users: finishing file(s) (2, 0.6 KB)
+0262.081 (0) Table wp_usermeta: Total expected rows (via COUNT): 26
+0262.085 (0) Table is relatively small; fetch_rows will thus be: 50 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.093 (0) Table wp_usermeta: Rows added in this batch (next record: 26): 26 (uncompressed bytes in this segment=2646) in 0.03 seconds
+0262.111 (0) Table wp_usermeta: finishing file(s) (2, 1.4 KB)
+0262.131 (0) Table wp_commentmeta: Total expected rows (via COUNT): 0
+0262.140 (0) Table wp_commentmeta: Rows added in this batch (next record: -1): 0 (uncompressed bytes in this segment=634) in 0.02 seconds
+0262.154 (0) Table wp_commentmeta: finishing file(s) (2, 0.4 KB)
+0262.169 (0) Table wp_comments: Total expected rows (via COUNT): 1
+0262.172 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.180 (0) Table wp_comments: Rows added in this batch (next record: 1): 1 (uncompressed bytes in this segment=1882) in 0.02 seconds
+0262.195 (0) Table wp_comments: finishing file(s) (2, 0.7 KB)
+0262.215 (0) Table wp_links: Total expected rows (via COUNT): 0
+0262.222 (0) Table wp_links: Rows added in this batch (next record: -1): 0 (uncompressed bytes in this segment=1027) in 0.01 seconds
+0262.233 (0) Table wp_links: finishing file(s) (2, 0.5 KB)
+0262.247 (0) Table wp_postmeta: Total expected rows (via COUNT): 100
+0262.250 (0) Table is relatively small; fetch_rows will thus be: 200 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.258 (0) Table wp_postmeta: Rows added in this batch (next record: 105): 100 (uncompressed bytes in this segment=4939) in 0.02 seconds
+0262.278 (0) Table wp_postmeta: finishing file(s) (2, 1.6 KB)
+0262.294 (0) Table wp_posts: Total expected rows (via COUNT): 30
+0262.298 (0) Table is relatively small; fetch_rows will thus be: 50 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.310 (0) Table wp_posts: Rows added in this batch (next record: 33): 30 (uncompressed bytes in this segment=18392) in 0.02 seconds
+0262.328 (0) Table wp_posts: finishing file(s) (2, 4.1 KB)
+0262.347 (0) Table wp_term_relationships: Total expected rows (approximate): 0
+0262.358 (0) Table wp_term_relationships: Rows added in this batch (next record: 100000): 2 (uncompressed bytes in this segment=709) in 0.02 seconds
+0262.381 (0) Table wp_term_relationships: finishing file(s) (2, 0.4 KB)
+0262.399 (0) Table wp_term_taxonomy: Total expected rows (via COUNT): 3
+0262.402 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.409 (0) Table wp_term_taxonomy: Rows added in this batch (next record: 3): 3 (uncompressed bytes in this segment=928) in 0.02 seconds
+0262.424 (0) Table wp_term_taxonomy: finishing file(s) (2, 0.5 KB)
+0262.443 (0) Table wp_termmeta: Total expected rows (via COUNT): 3
+0262.447 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.453 (0) Table wp_termmeta: Rows added in this batch (next record: 3): 3 (uncompressed bytes in this segment=742) in 0.02 seconds
+0262.470 (0) Table wp_termmeta: finishing file(s) (2, 0.4 KB)
+0262.484 (0) Table wp_terms: Total expected rows (via COUNT): 3
+0262.487 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.491 (0) Table wp_terms: Rows added in this batch (next record: 3): 3 (uncompressed bytes in this segment=746) in 0.01 seconds
+0262.502 (0) Table wp_terms: finishing file(s) (2, 0.4 KB)
+0262.515 (0) Table wp_desikahani_videos: Total expected rows (via COUNT): 20
+0262.517 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.519 (0) Table wp_desikahani_videos: Rows added in this batch (next record: 29): 20 (uncompressed bytes in this segment=7178) in 0.01 seconds
+0262.531 (0) Table wp_desikahani_videos: finishing file(s) (2, 1.6 KB)
+0262.545 (0) Table wp_e_events: Total expected rows (via COUNT): 3
+0262.548 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.552 (0) Table wp_e_events: Rows added in this batch (next record: 3): 3 (uncompressed bytes in this segment=1170) in 0.01 seconds
+0262.563 (0) Table wp_e_events: finishing file(s) (2, 0.5 KB)
+0262.576 (0) Table wp_scraped_quotes: Total expected rows (via COUNT): 10
+0262.580 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.585 (0) Table wp_scraped_quotes: Rows added in this batch (next record: 10): 10 (uncompressed bytes in this segment=1762) in 0.01 seconds
+0262.597 (0) Table wp_scraped_quotes: finishing file(s) (2, 1 KB)
+0262.624 (0) Table wp_scraped_videos: Total expected rows (via COUNT): 47
+0262.627 (0) Table is relatively small; fetch_rows will thus be: 50 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.635 (0) Table wp_scraped_videos: Rows added in this batch (next record: 47): 47 (uncompressed bytes in this segment=12315) in 0.03 seconds
+0262.647 (0) Table wp_scraped_videos: finishing file(s) (2, 4.3 KB)
+0262.658 (0) Table wp_xhamster_videos: Total expected rows (via COUNT): 11
+0262.662 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0262.669 (0) Table wp_xhamster_videos: Rows added in this batch (next record: 11): 11 (uncompressed bytes in this segment=3616) in 0.01 seconds
+0262.680 (0) Table wp_xhamster_videos: finishing file(s) (2, 1.6 KB)
+0262.683 (0) PHP event: code E_WARNING: filemtime(): stat failed for D:\xampp\htdocs\myvideosite/wp-content/updraft/backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db.gz (line 1923, D:\xampp\htdocs\myvideosite\wp-content\plugins\updraftplus\backup.php)
+0262.687 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_options.table.tmpr430.gz (1/17/fopen): adding to final database dump
+0262.695 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_options.table.gz (2/17/fopen): adding to final database dump
+0262.698 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_users.table.tmpr2.gz (3/17/fopen): adding to final database dump
+0262.701 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_users.table.gz (4/17/fopen): adding to final database dump
+0262.704 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_usermeta.table.tmpr27.gz (5/17/fopen): adding to final database dump
+0262.707 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_usermeta.table.gz (6/17/fopen): adding to final database dump
+0262.711 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_commentmeta.table.tmpr0.gz (7/17/fopen): adding to final database dump
+0262.714 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_commentmeta.table.gz (8/17/fopen): adding to final database dump
+0262.717 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_comments.table.tmpr2.gz (9/17/fopen): adding to final database dump
+0262.721 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_comments.table.gz (10/17/fopen): adding to final database dump
+0262.724 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_links.table.tmpr0.gz (11/17/fopen): adding to final database dump
+0262.729 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_links.table.gz (12/17/fopen): adding to final database dump
+0262.732 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_postmeta.table.tmpr106.gz (13/17/fopen): adding to final database dump
+0262.736 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_postmeta.table.gz (14/17/fopen): adding to final database dump
+0262.739 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_posts.table.tmpr34.gz (15/17/fopen): adding to final database dump
+0262.745 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_posts.table.gz (16/17/fopen): adding to final database dump
+0262.749 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_term_relationships.table.tmpr100001.gz (17/17/fopen): adding to final database dump
+0262.753 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_term_relationships.table.gz (18/17/fopen): adding to final database dump
+0262.758 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_term_taxonomy.table.tmpr4.gz (19/17/fopen): adding to final database dump
+0262.762 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_term_taxonomy.table.gz (20/17/fopen): adding to final database dump
+0262.765 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_termmeta.table.tmpr4.gz (21/17/fopen): adding to final database dump
+0262.770 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_termmeta.table.gz (22/17/fopen): adding to final database dump
+0262.773 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_terms.table.tmpr4.gz (23/17/fopen): adding to final database dump
+0262.778 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_terms.table.gz (24/17/fopen): adding to final database dump
+0262.781 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_desikahani_videos.table.tmpr30.gz (25/17/fopen): adding to final database dump
+0262.786 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_desikahani_videos.table.gz (26/17/fopen): adding to final database dump
+0262.789 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_e_events.table.tmpr4.gz (27/17/fopen): adding to final database dump
+0262.793 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_e_events.table.gz (28/17/fopen): adding to final database dump
+0262.796 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_scraped_quotes.table.tmpr11.gz (29/17/fopen): adding to final database dump
+0262.799 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_scraped_quotes.table.gz (30/17/fopen): adding to final database dump
+0262.803 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_scraped_videos.table.tmpr48.gz (31/17/fopen): adding to final database dump
+0262.806 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_scraped_videos.table.gz (32/17/fopen): adding to final database dump
+0262.809 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_xhamster_videos.table.tmpr12.gz (33/17/fopen): adding to final database dump
+0262.813 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db-table-wp_xhamster_videos.table.gz (34/17/fopen): adding to final database dump
+0262.874 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db.gz: finished writing out complete database file (288.5 KB)
+0262.895 (0) Total database tables backed up: 17 (backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db.gz, size: 295587, sha1: 9ad26ccafdc21a9648f283088bb729f3ad594da7, sha256: 8dafcfeacfce984425b537ce408eb544e1ce1c5ff348132fad94f4d9c3f104f4)
+0262.910 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip: plugins: This file has already been successfully processed
+0262.913 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-themes.zip: themes: This file has already been successfully processed
+0262.916 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-uploads.zip: uploads: This file has already been successfully processed
+0262.919 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-others.zip: others: This file has already been successfully processed
+0262.922 (0) backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db.gz: db: This file has not yet been successfully uploaded: will queue
+0262.925 (0) Saving backup history. Total backup size: 40.2 MB
+0262.934 (0) Requesting upload of the files that have not yet been successfully uploaded (1)
+0262.945 (0) Cloud backup selection (1/1): none with instance (1/1) (last)
+0262.948 (0) No remote despatch: user chose no remote backup service
+0262.953 (0) Recording as successfully uploaded: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db.gz
+0262.965 (0) Retain: beginning examination of existing backup sets; user setting: retain_files=2, retain_db=2
+0262.970 (0) Number of backup sets in history: 1; groups (db): 1
+0262.973 (0) Examining (for databases) backup set with group_id=0, nonce=bff8c8332e46, datestamp=1764007208 (Nov 24 2025 18:00:08)
+0262.976 (0) This backup set is the backup set just made, so will not be deleted.
+0262.976 (0) Number of backup sets in history: 1; groups (files): 1
+0262.980 (0) Examining (for files) backup set with nonce=bff8c8332e46, datestamp=1764007208 (Nov 24 2025 18:00:08)
+0262.980 (0) This backup set is the backup set just made, so will not be deleted.
+0262.984 (0) This backup set is the backup set just made, so will not be deleted.
+0262.984 (0) This backup set is the backup set just made, so will not be deleted.
+0262.984 (0) This backup set is the backup set just made, so will not be deleted.
+0262.985 (0) This backup set remains non-empty (f=1/d=1); will retain in history
+0262.988 (0) Retain: saving new backup history (sets now: 1) and finishing retain operation
+0262.995 (0) Resume backup (bff8c8332e46, 0): finish run
+0263.012 (0) Decremented the semaphore (fd) by 1
+0263.019 (0) Semaphore (fd) unlocked
+0263.022 (0) There were no errors in the uploads, so the 'resume' event (1) is being unscheduled
+0263.036 (0) No email will/can be sent - the user has not configured an email address.
+0263.039 (0) The backup succeeded and is now complete
+0000.000 (1) Opened log file at time: Mon, 24 Nov 2025 18:15:14 +0000 on http://localhost:8080/myvideosite
+0000.007 (1) UpdraftPlus WordPress backup plugin (https://updraftplus.com): 1.25.9 WP: 6.8.3 PHP: 8.2.12 (apache2handler, Windows NT DESKTOP-IMLCGV8 10.0 build 26200 (Windows 11) AMD64) MySQL: 10.4.32-MariaDB (max packet size=33554432) WPLANG: en_US Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12 safe_mode: 0 max_execution_time: 900 memory_limit: 512M (used: 47.5M | 54M) multisite: N openssl: OpenSSL 3.0.11 19 Sep 2023 mcrypt: N LANG:  WP Proxy: disabled ZipArchive::addFile: N
+0000.010 (1) Free space on disk containing Updraft's temporary directory: 152170.2 MB
+0000.015 (1) Requesting backup semaphore lock (udp_backupjob_bff8c8332e46)
+0000.022 (1) [Debug] Lock option (updraft_lock_udp_backupjob_bff8c8332e46, wp_options) was created in the database
+0000.025 (1) [Info] Lock (updraft_lock_udp_backupjob_bff8c8332e46, wp_options) acquired after initialising the database
+0000.028 (1) This backup task (bff8c8332e46) is either complete or began over 2 days ago: ending (1764008114.1472, ) (existing jobdata keys: )
+0000.000 (1) Opened log file at time: Mon, 24 Nov 2025 18:31:38 +0000 on http://localhost:8080/myvideosite
+0000.009 (1) UpdraftPlus WordPress backup plugin (https://updraftplus.com): 1.25.9 WP: 6.8.3 PHP: 8.2.12 (apache2handler, Windows NT DESKTOP-IMLCGV8 10.0 build 26200 (Windows 11) AMD64) MySQL: 10.4.32-MariaDB (max packet size=33554432) WPLANG: en_US Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12 safe_mode: 0 max_execution_time: 900 memory_limit: 512M (used: 47.5M | 66M) multisite: N openssl: OpenSSL 3.0.11 19 Sep 2023 mcrypt: N LANG:  WP Proxy: disabled ZipArchive::addFile: N
+0000.012 (1) Free space on disk containing Updraft's temporary directory: 152181.7 MB
+0000.017 (1) Requesting backup semaphore lock (udp_backupjob_bff8c8332e46)
+0000.025 (1) [Debug] Lock option (updraft_lock_udp_backupjob_bff8c8332e46, wp_options) was created in the database
+0000.028 (1) [Info] Lock (updraft_lock_udp_backupjob_bff8c8332e46, wp_options) acquired after initialising the database
+0000.044 (1) This backup task (bff8c8332e46) is either complete or began over 2 days ago: ending (1764009098.4116, ) (existing jobdata keys: )
