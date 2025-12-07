@@ -74,20 +74,6 @@ class AIOVG_Public_Video {
 	}
 	
 	/**
-	 * Add support for HLS & MPEG-DASH.
-	 *
-	 * @since  3.0.0
-	 * @param  array $mimes Array of allowed mime types.
-	 * @return array        Filtered mime types array.
-	 */
-	public function add_mime_types( $mimes ) {			
-		$mimes['m3u8'] = 'application/x-mpegurl';
-		$mimes['mpd']  = 'application/dash+xml';
-
-		return $mimes;		
-	}
-	
-	/**
 	 * Run the shortcode [aiovg_video].
 	 *
 	 * @since  1.0.0

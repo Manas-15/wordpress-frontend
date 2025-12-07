@@ -63,7 +63,14 @@ class AIOVG_Admin_Import_Export {
 	 * @since 4.5.2
 	 */
 	public function ajax_callback_import_folder() {
+		@set_time_limit( 1200 );
+		ignore_user_abort( true );
+
 		check_ajax_referer( 'aiovg_ajax_nonce', 'security' ); // Verify the nonce for security
+
+		if ( ! current_user_can( 'manage_aiovg_options' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'You do not have sufficient permissions to do this action.', 'all-in-one-video-gallery' ) ) );
+		}
 
 		$response = array();
 
@@ -254,7 +261,14 @@ class AIOVG_Admin_Import_Export {
 	 * @since 4.5.2
 	 */
 	public function ajax_callback_import_csv() {
+		@set_time_limit( 1200 );
+		ignore_user_abort( true );
+
 		check_ajax_referer( 'aiovg_ajax_nonce', 'security' ); // Verify the nonce for security
+
+		if ( ! current_user_can( 'manage_aiovg_options' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'You do not have sufficient permissions to do this action.', 'all-in-one-video-gallery' ) ) );
+		}
 
 		// Sanitize and extract parameters
 		$csv_file           = isset( $_POST['csv_file'] ) ? esc_url_raw( $_POST['csv_file'] ) : '';
@@ -415,6 +429,10 @@ class AIOVG_Admin_Import_Export {
 	public function ajax_callback_get_csv_columns() {
 		check_ajax_referer( 'aiovg_ajax_nonce', 'security' ); // Verify the nonce for security
 
+		if ( ! current_user_can( 'manage_aiovg_options' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'You do not have sufficient permissions to do this action.', 'all-in-one-video-gallery' ) ) );
+		}
+
 		// Sanitize and extract parameters.
 		$csv_file          = isset( $_POST['csv_file'] ) ? esc_url_raw( $_POST['csv_file'] ) : '';
 		$columns_separator = isset( $_POST['columns_separator'] ) ? sanitize_text_field( $_POST['columns_separator'] ) : ',';
@@ -478,7 +496,14 @@ class AIOVG_Admin_Import_Export {
 	 * @since 4.5.2
 	 */
 	public function ajax_callback_export_csv() {
+		@set_time_limit( 1200 );
+		ignore_user_abort( true );
+
 		check_ajax_referer( 'aiovg_ajax_nonce', 'security' ); // Verify the nonce for security
+
+		if ( ! current_user_can( 'manage_aiovg_options' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'You do not have sufficient permissions to do this action.', 'all-in-one-video-gallery' ) ) );
+		}
 
 		// Sanitize and extract parameters
 		$offset    = isset( $_POST['offset'] ) ? (int) $_POST['offset'] : 0;
@@ -786,7 +811,14 @@ class AIOVG_Admin_Import_Export {
 	 * @since 4.5.2
 	 */
 	public function ajax_callback_export_zip() {
+		@set_time_limit( 1200 );
+		ignore_user_abort( true );
+
 		check_ajax_referer( 'aiovg_ajax_nonce', 'security' ); // Verify the nonce for security
+
+		if ( ! current_user_can( 'manage_aiovg_options' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'You do not have sufficient permissions to do this action.', 'all-in-one-video-gallery' ) ) );
+		}
 
 		if ( ! class_exists( 'ZipArchive' ) ) {
 			wp_send_json_error( array( 'error' => __( 'ZIP creation is not supported on your server. This feature requires the PHP "ZipArchive" class. Please ask your hosting provider to enable the PHP ZIP extension, or upgrade PHP to a version that includes it.', 'all-in-one-video-gallery' ) ) );		
@@ -1247,11 +1279,56 @@ class AIOVG_Admin_Import_Export {
 			return new WP_Error( 'mkdir_failed', __( 'Sorry, we were unable to create the import directory. Please check your folder permissions and try again.', 'all-in-one-video-gallery' ) );
 		}
 
+		// Create protection files safely inside the extract path
+		$htaccess_file   = trailingslashit( $extract_path ) . '.htaccess';
+		$webconfig_file  = trailingslashit( $extract_path ) . 'web.config';
+		$htaccess_rules  = "Deny from all\n";
+		$webconfig_rules = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+			. "<configuration>\n"
+			. "\t<system.webServer>\n"
+			. "\t\t<authorization>\n"
+			. "\t\t\t<deny users=\"*\" />\n"
+			. "\t\t</authorization>\n"
+			. "\t</system.webServer>\n"
+			. "</configuration>";
+
+		if ( false === @file_put_contents( $htaccess_file, $htaccess_rules ) ) {
+			return new WP_Error( 'file_write_failed', __( 'We were unable to complete a required file operation. Please make sure your server allows writing files.', 'all-in-one-video-gallery' ) );
+		}
+
+		if ( false === @file_put_contents( $webconfig_file, $webconfig_rules ) ) {
+			return new WP_Error( 'file_write_failed', __( 'We were unable to complete a required file operation. Please make sure your server allows writing files.', 'all-in-one-video-gallery' ) );
+		}
+
+		// Unzip
 		$unzip_result = unzip_file( $zip_file_path, $extract_path );
 		
 		if ( is_wp_error( $unzip_result ) ) {
+			// Remove protection files before returning
+			@unlink( $htaccess_file );
+			@unlink( $webconfig_file );
+
 			return $unzip_result;
 		}
+
+		// Keep only files allowed by WordPress MIME validation
+		$iterator = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator( $extract_path, RecursiveDirectoryIterator::SKIP_DOTS ),
+			RecursiveIteratorIterator::CHILD_FIRST
+		);
+
+		foreach ( $iterator as $file ) {
+			if ( $file->isFile() ) {
+				$filetype = wp_check_filetype( $file->getFilename() );
+				if ( empty( $filetype['type'] ) ) {
+					@unlink( $file->getPathname() );
+				}
+			}
+		}
+
+		// Security cleanup
+		@unlink( $htaccess_file );
+		@unlink( $webconfig_file );
 
 		return untrailingslashit( $extract_path );
 	}
@@ -1297,8 +1374,6 @@ class AIOVG_Admin_Import_Export {
 	 * @return array   $response   Array containing import results.
      */
 	private function import_videos_from_folder( $videos, $attributes = array() ) {
-		set_time_limit( 1200 );
-
 		$response = array(
 			'total'    => count( $videos ),
 			'imported' => array(),
@@ -1404,8 +1479,6 @@ class AIOVG_Admin_Import_Export {
 	 * @return array   $response   Array containing import results.
      */
 	private function import_videos_from_csv( $videos, $attributes = array() ) {
-		set_time_limit( 1200 );
-
 		$response = array(
 			'total'    => count( $videos ),
 			'imported' => array(),

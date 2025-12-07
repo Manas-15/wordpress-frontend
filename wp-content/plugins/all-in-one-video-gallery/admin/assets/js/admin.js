@@ -672,7 +672,7 @@
 			} else {
 				$( '#aiovg-thumbnail-generator' ).hide();
 			}
-		});
+		}).trigger( 'change' );
 		
 		// Videos: Add new source fields when "Add More Quality Levels" link is clicked.
 		$( '#aiovg-add-new-source' ).on( 'click', function( event ) {

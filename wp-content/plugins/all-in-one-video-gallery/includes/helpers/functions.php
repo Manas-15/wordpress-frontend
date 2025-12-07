@@ -260,12 +260,14 @@ function aiovg_create_attachment_from_external_image_url( $image_url, $post_id )
     // Get image data using file_get_contents
     $image_data = @file_get_contents( $image_url );
 
-    if ( $image_data === false ) {
+    if ( false === $image_data ) {
         return 0;
     }
 
     // Create the image file on the server
-    file_put_contents( $file_path, $image_data );
+	if ( false === @file_put_contents( $file_path, $image_data ) ) {
+		return 0;
+	}
 
     // Create the attachment
     require_once( ABSPATH . 'wp-admin/includes/image.php' );
@@ -461,6 +463,15 @@ function aiovg_delete_video_attachments( $post_id ) {
 		$image_id = get_post_meta( $post_id, 'image_id', true );
 		if ( ! empty( $image_id ) ) wp_delete_attachment( $image_id, true );
 		
+		$sources = get_post_meta( $post_id, 'sources', true );	
+		if ( ! empty( $sources ) && is_array( $sources ) ) {
+			foreach ( $sources as $source ) {
+				if ( ! empty( $source['src_id'] ) ) {
+					wp_delete_attachment( (int) $source['src_id'], true );
+				}
+			}
+		}
+
 		$tracks = get_post_meta( $post_id, 'track' );	
 		if ( ! empty( $tracks ) ) {
 			foreach ( $tracks as $track ) {
@@ -1187,6 +1198,49 @@ function aiovg_get_orderby_rand_seed( $paged = 'no_longer_required' ) {
 	}
 
 	return $seed;
+}
+
+/**
+ * Retrieves a page given its title.
+ *
+ * @since  4.6.2
+ * @param  string       $page_title Page title.
+ * @param  string       $output     The required return type. One of OBJECT, ARRAY_A, or ARRAY_N, which correspond
+ *                                  to a WP_Post object, an associative array, or a numeric array, respectively.
+ * @param  string|array $post_type  Optional. Post type or array of post types. Default 'page'.
+ * @return WP_Post|array|null       WP_Post (or array) on success, or null on failure.
+ */
+function aiovg_get_page_by_title( $page_title, $output = OBJECT, $post_type = 'page' ) {
+	global $wpdb;
+
+	if ( is_array( $post_type ) ) {
+		$post_type           = esc_sql( $post_type );
+		$post_type_in_string = "'" . implode( "','", $post_type ) . "'";
+		$sql                 = $wpdb->prepare(
+			"SELECT ID
+			FROM $wpdb->posts
+			WHERE post_title = %s
+			AND post_type IN ($post_type_in_string)",
+			$page_title
+		);
+	} else {
+		$sql = $wpdb->prepare(
+			"SELECT ID
+			FROM $wpdb->posts
+			WHERE post_title = %s
+			AND post_type = %s",
+			$page_title,
+			$post_type
+		);
+	}
+
+	$page = $wpdb->get_var( $sql );
+
+	if ( $page ) {
+		return get_post( $page, $output );
+	}
+
+	return null;
 }
 
 /**
@@ -2173,12 +2227,14 @@ function aiovg_insert_array_after( $key, $array, $new_array ) {
  */
 function aiovg_insert_custom_pages() {
 	// Vars
-	if ( false === get_option( 'aiovg_page_settings' ) ) {		
+	$page_settings = get_option( 'aiovg_page_settings' );
+
+	if ( ! is_array( $page_settings ) || empty( $page_settings ) ) {
 		$pages = array();
 		$page_definitions = aiovg_get_custom_pages_list();
 		
 		foreach ( $page_definitions as $slug => $page ) {
-			$page_check = get_page_by_title( $page['title'] );
+			$page_check = aiovg_get_page_by_title( $page['title'] );
 
 			if ( ! isset( $page_check->ID ) ) {
 				$id = wp_insert_post(
@@ -2198,7 +2254,7 @@ function aiovg_insert_custom_pages() {
 			}		
 		}
 	} else {
-		$pages = get_option( 'aiovg_page_settings' );
+		$pages = $page_settings;
 	}
 
 	return $pages;
@@ -2215,7 +2271,7 @@ function aiovg_insert_missing_pages() {
 
 	foreach ( $page_definitions as $slug => $page ) {
 		if ( ! array_key_exists( $slug, $pages ) ) {
-			$page_check = get_page_by_title( $page['title'] );
+			$page_check = aiovg_get_page_by_title( $page['title'] );
 
 			if ( ! isset( $page_check->ID ) ) {
 				$id = wp_insert_post(

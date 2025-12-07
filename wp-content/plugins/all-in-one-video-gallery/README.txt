@@ -4,9 +4,9 @@ Contributors: plugins360, wpvideogallery, freemius
 Donate link: https://plugins360.com
 Tags: video player, video gallery, youtube gallery, vimeo gallery, live stream
 Requires at least: 6.3
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 5.6.20
-Stable tag: 4.5.7
+Stable tag: 4.6.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,15 @@ Also, the videos from third-party services like "YouTube", "Vimeo", "Dailymotion
 7. Plugin Settings.
 
 == Changelog ==
+
+= 4.6.4 = 
+
+* Security Fix: "Authenticated (Author+) Arbitrary File Upload via VTT Upload Bypass" issue that was discovered by [mikemyers](https://www.wordfence.com/threat-intel/vulnerabilities/researchers/michael-mazzolini), and reported responsibly to us by Peter Greaves (Customer Support Engineer) from [Wordfence](https://www.wordfence.com/).
+* Security Fix: "Authenticated (Author+) Arbitrary File Upload via Import ZIP" issue that was discovered by [kr0d](https://www.wordfence.com/threat-intel/vulnerabilities/researchers/kr0d), and reported responsibly to us by Alex Thomas (Wordfence Vulnerability Researcher) from [Wordfence](https://www.wordfence.com/).
+* Tweak: Replaced the deprecated WordPress core function get_page_title() with an internal equivalent for improved compatibility.
+* Tweak: Updated the Freemius SDK to version 2.13.0.
+* Fix: Improved compatibility with the Divi page builder.
+* Fix: Resolved several minor issues and improved overall plugin stability and reliability.
 
 = 4.5.7 =
 
@@ -566,6 +575,6 @@ For the changelog of earlier versions, please refer to the [changelog on plugins
 
 == Upgrade Notice ==
 
-= 4.5.7 =
+= 4.6.4 =
 
-Introduces several new features, bug fixes & enhancements. [See changelog](https://wordpress.org/plugins/all-in-one-video-gallery/#developers)
+Addresses multiple security issues reported by Wordfence. [See changelog](https://wordpress.org/plugins/all-in-one-video-gallery/#developers)

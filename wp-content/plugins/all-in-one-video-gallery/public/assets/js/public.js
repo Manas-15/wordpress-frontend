@@ -147,7 +147,11 @@
 			};
 
 			// Attach events to inputs and selects
-			$form.find( 'input[name="vi"]' ).on( 'blur', submitForm );
+			$form.find( 'input[name="vi"]' ).on( 'keydown', function( event ) {
+				if ( event.keyCode === 13 ) {
+					submitForm();
+				}
+			}).on( 'blur', submitForm );
 			$form.find( 'input[type="checkbox"]' ).on( 'change', submitForm );
 			$form.find( 'select' ).on( 'change', submitForm );
 		});
@@ -164,6 +168,12 @@
             params.action = 'aiovg_load_videos';
             params.security = aiovg_public.ajax_nonce;
 
+			// Track the last AJAX request for aborting
+			var xhr = null;
+
+			// Debounce timer
+			var debounce = null;
+
 			// Check if the form values has been changed
 			var getSortedSerializedArray = function( form ) {
 				return $form.serializeArray()
@@ -173,6 +183,8 @@
 						return a[0].localeCompare( b[0] );
 					});
 			}
+
+			var defaultData = getSortedSerializedArray( $form );
 
 			var isFormChanged = function() {
 				var currentData = getSortedSerializedArray( $form );
@@ -188,88 +200,109 @@
 				return false;
 			}
 
-			var defaultData = getSortedSerializedArray( $form );
-
             // Fetch videos via AJAX
             var fetchVideos = function( event ) {
 				if ( event ) {
 					event.preventDefault();
 				}
 
-                progressBar.init();
-				$this.trigger( 'aiovg-search-loading' );
+				clearTimeout( debounce );
 
-                // Clone params into requestData
-                var requestData = $.extend( {}, params );
+				debounce = setTimeout( () => {
+					progressBar.init();
+					$this.trigger( 'aiovg-search-loading' );
 
-                // Extract and transform form data
-                var formData = $form.serializeArray();
+					// Clone params into requestData
+					var requestData = $.extend( {}, params );
 
-                formData.forEach(function( item ) {
-                    var name  = item.name;
-                    var value = item.value;
+					// Extract and transform form data
+					var formData = $form.serializeArray();
 
-                    switch ( name ) {
-                        case 'vi':
-                            requestData.search_query = value;
-                            break;
-                        case 'sort':
-                            var sortParts = value.split( '-' );
-                            requestData.orderby = sortParts[0] || params.orderby;
-                            requestData.order   = sortParts[1] || params.order;
-                            break;
-                    }
-                });
+					formData.forEach(function( item ) {
+						var name  = item.name;
+						var value = item.value;
 
-                // Categories
-				if ( $form.find( '.aiovg-field-category' ).length > 0 ) {
-					var categories = [];
-
-					$form.find( '.aiovg-field-category input[type="checkbox"]:checked' ).each(function() {
-						categories.push( $( this ).val() );
+						switch ( name ) {
+							case 'vi':
+								requestData.search_query = value;
+								break;
+							case 'sort':
+								var sortParts = value.split( '-' );
+								requestData.orderby = sortParts[0] || params.orderby;
+								requestData.order   = sortParts[1] || params.order;
+								break;
+						}
 					});
 
-					requestData.category = categories;
-				}
+					// Categories
+					if ( $form.find( '.aiovg-field-category' ).length > 0 ) {
+						var categories = [];
 
-				// Tags
-				if ( $form.find( '.aiovg-field-tag' ).length > 0 ) {
-					var tags = [];
+						$form.find( '.aiovg-field-category input[type="checkbox"]:checked' ).each(function() {
+							categories.push( $( this ).val() );
+						});
 
-					$form.find( '.aiovg-field-tag input[type="checkbox"]:checked' ).each(function() {
-						tags.push( $( this ).val() );
-					});                
+						requestData.category = categories;
+					}
 
-					requestData.tag = tags;
-				}
+					// Tags
+					if ( $form.find( '.aiovg-field-tag' ).length > 0 ) {
+						var tags = [];
 
-				// Toggle buttons visibility
-				var showResetButton = isFormChanged();
+						$form.find( '.aiovg-field-tag input[type="checkbox"]:checked' ).each(function() {
+							tags.push( $( this ).val() );
+						});                
 
-				if ( 'compact' === template ) {
-					$form.find( '.aiovg-button-submit' ).prop( 'hidden', showResetButton );
-					$form.find( '.aiovg-button-reset' ).prop( 'hidden', ! showResetButton );
-				} else {
-					$form.find( '.aiovg-field-reset' ).prop( 'hidden', ! showResetButton );
-				}
+						requestData.tag = tags;
+					}
 
-                // Perform the AJAX request
-                $.post( aiovg_public.ajax_url, requestData, function( response ) {					
-                    if ( response && response.data && response.data.html ) {
-                        $el.find( '.aiovg-videos' ).replaceWith( response.data.html );
-                    }
+					// Toggle buttons visibility
+					var showResetButton = isFormChanged();
 
-                    progressBar.complete();
-					$this.trigger( 'aiovg-search-complete' );
-                }).fail(function() {
-                    progressBar.complete();
-					$this.trigger( 'aiovg-search-failed' );
-                });
+					if ( 'compact' === template ) {
+						$form.find( '.aiovg-button-submit' ).prop( 'hidden', showResetButton );
+						$form.find( '.aiovg-button-reset' ).prop( 'hidden', ! showResetButton );
+					} else {
+						$form.find( '.aiovg-field-reset' ).prop( 'hidden', ! showResetButton );
+					}
+
+					// ABORT previous request before making a new one
+					if ( xhr !== null ) {
+						xhr.abort();
+					}
+
+					// Perform the AJAX request
+					xhr = $.post( aiovg_public.ajax_url, requestData, function( response ) {					
+						xhr = null;
+
+						if ( response && response.data && response.data.html ) {
+							$el.find( '.aiovg-videos' ).replaceWith( response.data.html );
+						}
+
+						progressBar.complete();
+						$this.trigger( 'aiovg-search-complete' );
+					}).fail(function( response ) {
+						xhr = null;							
+
+						if ( response.status === 0 ) {
+							// Aborted – ignore
+						} else if ( response.status === 429 ) {
+							console.warn( 'Too many requests (429). Request throttled.' );
+						}
+
+						progressBar.complete();
+						$this.trigger( 'aiovg-search-failed' );
+					});
+				}, 400 );
             };
 
             // Attach events to inputs and selects
-            $form.find( 'input[name="vi"]' ).on( 'blur', fetchVideos );            
-            $form.find( 'select' ).on( 'change', fetchVideos );			
+            $form.find( 'input[name="vi"]' ).on( 'keydown', function( event ) {
+				if ( event.keyCode === 13 ) {
+					fetchVideos();
+				}
+			}).on( 'blur', fetchVideos );
+            $form.find( 'select' ).on( 'change', fetchVideos );	
 			$form.on( 'submit', fetchVideos );
 
 			var $checkboxes = $form.find( 'input[type="checkbox"]' );			

@@ -172,7 +172,9 @@ class AIOVG_Init {
 
 		$this->loader->add_filter( 'display_post_states', $admin, 'add_display_post_states', 10, 2 );
 		$this->loader->add_filter( 'plugin_action_links_' . AIOVG_PLUGIN_FILE_NAME, $admin, 'plugin_action_links' );
-		$this->loader->add_filter( 'wp_check_filetype_and_ext', $admin, 'add_filetype_and_ext', 10, 4 );	
+		$this->loader->add_filter( 'upload_mimes', $admin, 'add_mime_types' );
+		$this->loader->add_filter( 'wp_check_filetype_and_ext', $admin, 'add_filetype_and_ext', 10, 4 );
+		$this->loader->add_filter( 'wp_handle_upload_prefilter', $admin, 'wp_handle_upload_prefilter' );	
 		
 		// Hooks specific to the videos page
 		$videos = new AIOVG_Admin_Videos();
@@ -326,7 +328,6 @@ class AIOVG_Init {
 
 		$this->loader->add_filter( 'template_include', $video, 'template_include', 999 );
 		$this->loader->add_filter( 'show_admin_bar', $video, 'remove_admin_bar' );
-		$this->loader->add_filter( 'upload_mimes', $video, 'add_mime_types' );
 		$this->loader->add_filter( 'aiovg_iframe_videojs_player_sources', $video, 'filter_player_sources', 10, 2 );
 		$this->loader->add_filter( 'aiovg_iframe_vidstack_player_sources', $video, 'filter_player_sources', 10, 2 );
 		$this->loader->add_filter( 'aiovg_videojs_player_sources', $video, 'filter_player_sources', 10, 2 );

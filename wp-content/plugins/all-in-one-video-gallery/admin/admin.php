@@ -34,7 +34,12 @@ class AIOVG_Admin {
 			update_option( 'aiovg_version', AIOVG_PLUGIN_VERSION );			
 
 			// Insert the missing player settings
-			$player_settings = get_option( 'aiovg_player_settings', array() );
+			$player_settings = get_option( 'aiovg_player_settings' );
+
+			if ( ! is_array( $player_settings ) || empty( $player_settings ) ) {
+				$player_settings = $defaults['aiovg_player_settings'];
+				update_option( 'aiovg_player_settings', $player_settings );
+			}
 
 			$new_player_settings = array();
 			
@@ -76,8 +81,18 @@ class AIOVG_Admin {
 			}						
 
 			// Insert the missing videos settings
-			$videos_settings = get_option( 'aiovg_videos_settings', array() );
-			$image_settings  = get_option( 'aiovg_image_settings', array() );
+			$videos_settings = get_option( 'aiovg_videos_settings' );
+
+			if ( ! is_array( $videos_settings ) || empty( $videos_settings ) ) {
+				$videos_settings = $defaults['aiovg_videos_settings'];
+				update_option( 'aiovg_videos_settings', $videos_settings );
+			}
+
+			$image_settings = get_option( 'aiovg_image_settings' );
+
+			if ( ! is_array( $image_settings ) || empty( $image_settings ) ) {
+				$image_settings = array();
+			}
 
 			$new_videos_settings = array();
 
@@ -99,7 +114,12 @@ class AIOVG_Admin {
 			}
 
 			// Insert the missing categories settings
-			$categories_settings = get_option( 'aiovg_categories_settings', array() );
+			$categories_settings = get_option( 'aiovg_categories_settings' );
+
+			if ( ! is_array( $categories_settings ) || empty( $categories_settings ) ) {
+				$categories_settings = $defaults['aiovg_categories_settings'];
+				update_option( 'aiovg_categories_settings', $categories_settings );
+			}
 
 			$new_categories_settings = array();
 
@@ -128,7 +148,12 @@ class AIOVG_Admin {
 			}			
 
 			// Insert the missing video settings
-			$video_settings = get_option( 'aiovg_video_settings', array() );
+			$video_settings = get_option( 'aiovg_video_settings' );
+
+			if ( ! is_array( $video_settings ) || empty( $video_settings ) ) {
+				$video_settings = $defaults['aiovg_video_settings'];
+				update_option( 'aiovg_video_settings', $video_settings );
+			}
 
 			$new_video_settings = array();
 
@@ -146,7 +171,9 @@ class AIOVG_Admin {
 			}
 
 			// Insert the images settings
-			if ( false === get_option( 'aiovg_images_settings' ) ) {
+			$images_settings = get_option( 'aiovg_images_settings' );
+
+			if ( ! is_array( $images_settings ) || empty( $images_settings ) ) {
 				$images_settings = array(
 					'width' => $defaults['aiovg_images_settings']['width'],
 					'ratio' => $defaults['aiovg_images_settings']['ratio'],
@@ -161,30 +188,40 @@ class AIOVG_Admin {
 					$images_settings['ratio'] = $videos_settings['ratio'];
 				}
 
-				add_option( 'aiovg_images_settings', $images_settings );
+				update_option( 'aiovg_images_settings', $images_settings );
 			}
 
 			// Insert the featured images settings
-			if ( false === get_option( 'aiovg_featured_images_settings' ) ) {
-				add_option( 'aiovg_featured_images_settings', array(
+			$featured_images_settings = get_option( 'aiovg_featured_images_settings' );
+
+			if ( ! is_array( $featured_images_settings ) || empty( $featured_images_settings ) ) {
+				$featured_images_settings = array(
 					'enabled'                    => $defaults['aiovg_featured_images_settings']['enabled'],
 					'download_external_images'   => $defaults['aiovg_featured_images_settings']['download_external_images'],
 					'hide_on_single_video_pages' => $defaults['aiovg_featured_images_settings']['hide_on_single_video_pages']
-				));
+				);
+
+				update_option( 'aiovg_featured_images_settings', $featured_images_settings );
 			}
 
 			// Insert the likes / dislikes settings
-			if ( false === get_option( 'aiovg_likes_settings' ) ) {
-				add_option( 'aiovg_likes_settings', array(
+			$likes_settings = get_option( 'aiovg_likes_settings' );
+
+			if ( ! is_array( $likes_settings ) || empty( $likes_settings ) ) {
+				$likes_settings = array(
 					'like_button'            => $defaults['aiovg_likes_settings']['like_button'],
 					'dislike_button'         => $defaults['aiovg_likes_settings']['dislike_button'],
 					'login_required_to_vote' => $defaults['aiovg_likes_settings']['login_required_to_vote']
-				));
+				);
+
+				update_option( 'aiovg_likes_settings', $likes_settings );
 			}
 
 			// Insert the related videos settings
-			if ( false === get_option( 'aiovg_related_videos_settings' ) ) {
-				add_option( 'aiovg_related_videos_settings', array(
+			$related_videos_settings = get_option( 'aiovg_related_videos_settings' );
+
+			if ( ! is_array( $related_videos_settings ) || empty( $related_videos_settings ) ) {
+				$related_videos_settings = array(
 					'title'   => $defaults['aiovg_related_videos_settings']['title'],
 					'columns' => isset( $videos_settings['columns'] ) ? $videos_settings['columns'] : $defaults['aiovg_videos_settings']['columns'],
 					'limit'   => isset( $videos_settings['limit'] ) ? $videos_settings['limit'] : $defaults['aiovg_videos_settings']['limit'],
@@ -193,23 +230,28 @@ class AIOVG_Admin {
 					'display' => array(
 						'pagination' => 'pagination'
 					)
-				) );
-			} else {
-				$related_videos_settings = get_option( 'aiovg_related_videos_settings', array() );
+				);
 
-				$new_related_videos_settings = array();
+				update_option( 'aiovg_related_videos_settings', $related_videos_settings );
+			}
 
-				if ( ! array_key_exists( 'title', $related_videos_settings ) ) {
-					$new_related_videos_settings['title'] = __( 'You may also like', 'all-in-one-video-gallery' );				
-				}
+			$new_related_videos_settings = array();
 
-				if ( count( $new_related_videos_settings ) ) {
-					update_option( 'aiovg_related_videos_settings', array_merge( $related_videos_settings, $new_related_videos_settings ) );
-				}
+			if ( ! array_key_exists( 'title', $related_videos_settings ) ) {
+				$new_related_videos_settings['title'] = __( 'You may also like', 'all-in-one-video-gallery' );				
+			}
+
+			if ( count( $new_related_videos_settings ) ) {
+				update_option( 'aiovg_related_videos_settings', array_merge( $related_videos_settings, $new_related_videos_settings ) );
 			}
 			
 			// Insert the missing socialshare settings
-			$socialshare_settings = get_option( 'aiovg_socialshare_settings', array() );
+			$socialshare_settings = get_option( 'aiovg_socialshare_settings' );
+
+			if ( ! is_array( $socialshare_settings ) || empty( $socialshare_settings ) ) {
+				$socialshare_settings = $defaults['aiovg_socialshare_settings'];
+				update_option( 'aiovg_socialshare_settings', $socialshare_settings );
+			}
 
 			$new_socialshare_settings = array();
 
@@ -226,7 +268,12 @@ class AIOVG_Admin {
 			}
 			
 			// Insert the missing general settings
-			$general_settings = get_option( 'aiovg_general_settings', array() );
+			$general_settings = get_option( 'aiovg_general_settings' );
+
+			if ( ! is_array( $general_settings ) || empty( $general_settings ) ) {
+				$general_settings = $defaults['aiovg_general_settings'];
+				update_option( 'aiovg_general_settings', $general_settings );
+			}
 
 			$new_general_settings = array();
 
@@ -251,19 +298,30 @@ class AIOVG_Admin {
 			}
 
 			// Insert the api settings
-			if ( false === get_option( 'aiovg_api_settings' ) ) {
-				$automations_settings = get_option( 'aiovg_automations_settings', array() );
+			$api_settings = get_option( 'aiovg_api_settings' );
+
+			if ( ! is_array( $api_settings ) || empty( $api_settings ) ) {
+				$automations_settings = get_option( 'aiovg_automations_settings' );
+
+				if ( ! is_array( $automations_settings ) || empty( $automations_settings ) ) {
+					$automations_settings = array();
+				}
 
 				$defaults = array(
 					'youtube_api_key'    => isset( $automations_settings['youtube_api_key'] ) ? $automations_settings['youtube_api_key'] : '',
 					'vimeo_access_token' => isset( $general_settings['vimeo_access_token'] ) ? $general_settings['vimeo_access_token'] : ''
 				);
 					
-				add_option( 'aiovg_api_settings', $defaults );			
+				update_option( 'aiovg_api_settings', $defaults );			
 			}
 			
 			// Insert the missing page settings
-			$page_settings = get_option( 'aiovg_page_settings', array() );
+			$page_settings = get_option( 'aiovg_page_settings' );
+
+			if ( ! is_array( $page_settings ) || empty( $page_settings ) ) {
+				$page_settings = $defaults['aiovg_page_settings'];
+				update_option( 'aiovg_page_settings', $page_settings );
+			}
 
 			if ( ! array_key_exists( 'tag', $page_settings ) ) {
 				aiovg_insert_missing_pages();			
@@ -272,24 +330,29 @@ class AIOVG_Admin {
 			// Insert / Update the restrictions settings
 			$restrictions_settings = get_option( 'aiovg_restrictions_settings' );
 
-			if ( false === $restrictions_settings ) {
-				add_option( 'aiovg_restrictions_settings', $defaults['aiovg_restrictions_settings'] );
-			} else {
-				$restrictions_settings = (array) $restrictions_settings;
-
-				if ( ! array_key_exists( 'show_restricted_label', $restrictions_settings ) ) {
-					update_option( 'aiovg_restrictions_settings', array_merge( $defaults['aiovg_restrictions_settings'], $restrictions_settings ) );
-				}
+			if ( ! is_array( $restrictions_settings ) || empty( $restrictions_settings ) ) {
+				$restrictions_settings = $defaults['aiovg_restrictions_settings'];
+				update_option( 'aiovg_restrictions_settings', $restrictions_settings );
 			}
 
-			// Insert the privacy settings			
-			if ( false === get_option( 'aiovg_privacy_settings' ) ) {
-				add_option( 'aiovg_privacy_settings', $defaults['aiovg_privacy_settings'] );
+			if ( ! array_key_exists( 'show_restricted_label', $restrictions_settings ) ) {
+				update_option( 'aiovg_restrictions_settings', array_merge( $defaults['aiovg_restrictions_settings'], $restrictions_settings ) );
+			}
+
+			// Insert the privacy settings
+			$privacy_settings = get_option( 'aiovg_privacy_settings' );
+
+			if ( ! is_array( $privacy_settings ) || empty( $privacy_settings ) ) {
+				$privacy_settings = $defaults['aiovg_privacy_settings'];
+				update_option( 'aiovg_privacy_settings', $privacy_settings );
 			}	
 			
 			// Insert the bunny stream settings			
-			if ( false === get_option( 'aiovg_bunny_stream_settings' ) ) {
-				add_option( 'aiovg_bunny_stream_settings', $defaults['aiovg_bunny_stream_settings'] );
+			$bunny_stream_settings = get_option( 'aiovg_bunny_stream_settings' );
+
+			if ( ! is_array( $bunny_stream_settings ) || empty( $bunny_stream_settings ) ) {
+				$bunny_stream_settings = $defaults['aiovg_bunny_stream_settings'];
+				update_option( 'aiovg_bunny_stream_settings', $bunny_stream_settings );
 			}
 
 			// Delete the unwanted plugin options
@@ -419,7 +482,7 @@ class AIOVG_Admin {
 
 		foreach ( $pages as $key => $page ) {
 			$issue_found = 0;
-			$post_id = $page_settings[ $key ];
+			$post_id = isset( $page_settings[ $key ] ) ? $page_settings[ $key ] : 0;
 			
 			$pattern = '';
 			if ( ! empty( $pages[ $key ]['content'] ) ) {
@@ -479,7 +542,7 @@ class AIOVG_Admin {
 
 					foreach ( $pages as $key => $page ) {
 						$issue_found = 0;
-						$post_id = $page_settings[ $key ];			
+						$post_id = isset( $page_settings[ $key ] ) ? $page_settings[ $key ] : 0;			
 			
 						$pattern = '';
 						if ( ! empty( $pages[ $key ]['content'] ) ) {
@@ -869,22 +932,126 @@ class AIOVG_Admin {
 	}
 
 	/**
-	 * Sets the extension and mime type for .vtt files.
+	 * Extend MIME type recognition for media and streaming files.
+	 *
+	 * Adds support for WebVTT (.vtt) and SRT (.srt) subtitle uploads,
+	 * and registers MIME types for HLS (.m3u8) and MPEG-DASH (.mpd)
+	 * playlist files to ensure proper file type validation within WordPress.
+	 * The HLS and DASH file types are not permitted for upload, but are
+	 * recognized to avoid MIME type mismatches during playback or external
+	 * media reference checks.
+	 *
+	 * @since  3.0.0
+	 * @param  array $mimes Array of allowed mime types.
+	 * @return array        Filtered mime types array.
+	 */
+	public function add_mime_types( $mimes ) {
+		$mimes['vtt']  = 'text/vtt';	
+		$mimes['srt']  = 'application/x-subrip';		
+		$mimes['m3u8'] = 'application/x-mpegurl';
+		$mimes['mpd']  = 'application/dash+xml';
+
+		return $mimes;		
+	}
+
+	/**
+	 * Ensure WordPress properly recognizes .vtt and .srt files.
 	 *
 	 * @since  1.5.7
 	 * @param  array  $types    File data array containing 'ext', 'type', and 'proper_filename' keys.
-     * @param  string $file     Full path to the file.
-     * @param  string $filename The name of the file (may differ from $file due to $file being in a tmp directory).
-     * @param  array  $mimes    Key is the file extension with value as the mime type.
+	 * @param  string $file     Full path to the file.
+	 * @param  string $filename The name of the file (may differ from $file due to $filename being in a tmp directory).
+	 * @param  array  $mimes    Key is the file extension with value as the mime type.
 	 * @return array  $types    Filtered file data array.
 	 */
 	public function add_filetype_and_ext( $types, $file, $filename, $mimes ) {
-		if ( false !== strpos( $filename, '.vtt' ) ) {			
+		$type = wp_check_filetype( $filename, $mimes );
+
+		if ( 'vtt' === $type['ext'] ) {
 			$types['ext']  = 'vtt';
 			$types['type'] = 'text/vtt';
 		}
+
+		if ( 'srt' === $type['ext'] ) {
+			$types['ext'] = 'srt';
+			
+			// Prioritize standard MIME but fall back safely
+			if ( in_array( $type['type'], array( 'application/x-subrip', 'text/srt', 'text/plain' ) ) ) {
+				$types['type'] = $type['type']; // Use whichever the server assigns
+			} else {
+				$types['type'] = 'application/x-subrip'; // Safe default
+			}
+		}
 	
 		return $types;
+	}
+
+	/**
+	 * Validate uploaded WebVTT (.vtt) and SubRip (.srt) subtitle files.
+	 *
+	 * Uses real MIME detection via finfo (preferred and more secure).
+	 * Falls back to structure-based validation if finfo is unavailable.
+	 *
+	 * @since  4.5.8
+	 * @param  array $file Reference to a single element from the `$_FILES` array.
+	 * @return array       Modified file array or error response.
+	 */
+	public function wp_handle_upload_prefilter( $file ) {
+		$filename = strtolower( $file['name'] );
+
+		// Only handle VTT/SRT uploads
+		if ( ! str_ends_with( $filename, '.vtt' ) && ! str_ends_with( $filename, '.srt' ) ) {
+			return $file;
+		}
+
+		// Real MIME detection
+		if ( function_exists( 'finfo_open' ) ) {
+			$finfo     = finfo_open( FILEINFO_MIME_TYPE );
+			$real_mime = finfo_file( $finfo, $file['tmp_name'] );
+			finfo_close( $finfo );
+
+			$allowed_mimes = array(
+				'text/vtt',
+				'application/x-subrip',
+				'text/srt',
+				'text/plain'
+			);
+
+			if ( ! in_array( $real_mime, $allowed_mimes, true ) ) {
+				$file['error'] = __( 'Upload blocked — file MIME type is not a valid subtitle format.', 'all-in-one-video-gallery' );
+				return $file;
+			}
+
+			return $file; // MIME safe — no further checks needed
+		}
+
+		// Fallback — Subtitle structure validation
+		if ( str_ends_with( $filename, '.vtt' ) ) {
+			$handle = fopen( $file['tmp_name'], 'r' );
+			$first_line = trim( fgets( $handle ) );
+			fclose( $handle );
+
+			if ( strpos( $first_line, 'WEBVTT' ) !== 0 ) {
+				$file['error'] = __( 'Invalid WebVTT file — must start with "WEBVTT".', 'all-in-one-video-gallery' );
+			}
+		}
+
+		// Fallback Validate SRT
+		if ( str_ends_with( $filename, '.srt' ) ) {
+			$handle = fopen( $file['tmp_name'], 'r' );
+			$first_line  = trim( fgets( $handle ) );
+			$second_line = trim( fgets( $handle ) );
+			fclose( $handle );
+
+			$valid_index = preg_match( '/^\d+$/', $first_line );
+			$valid_time  = preg_match( '/^\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}$/', $second_line );
+
+			if ( ! $valid_index || ! $valid_time ) {
+				$file['error'] = __( 'Invalid SRT file — does not follow standard SubRip formatting.', 'all-in-one-video-gallery' );
+			}
+		}
+
+		return $file;
 	}
 
 	/**

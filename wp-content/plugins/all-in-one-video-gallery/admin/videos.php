@@ -263,21 +263,21 @@ class AIOVG_Admin_Videos {
 				
 				$mp4 = isset( $_POST['mp4'] ) ? aiovg_sanitize_url( $_POST['mp4'] ) : '';
 				update_post_meta( $post_id, 'mp4', $mp4 );
-				update_post_meta( $post_id, 'mp4_id', attachment_url_to_postid( $mp4, 'video' ) );
+				update_post_meta( $post_id, 'mp4_id', attachment_url_to_postid( $mp4 ) );
 				
 				$has_webm = isset( $_POST['has_webm'] ) ? 1 : 0;
 				update_post_meta( $post_id, 'has_webm', $has_webm );
 				
 				$webm = isset( $_POST['webm'] ) ? aiovg_sanitize_url( $_POST['webm'] ) : '';
 				update_post_meta( $post_id, 'webm', $webm );
-				update_post_meta( $post_id, 'webm_id', attachment_url_to_postid( $webm, 'video' ) );
+				update_post_meta( $post_id, 'webm_id', attachment_url_to_postid( $webm ) );
 				
 				$has_ogv = isset( $_POST['has_ogv'] ) ? 1 : 0;
 				update_post_meta( $post_id, 'has_ogv', $has_ogv );
 				
 				$ogv = isset( $_POST['ogv'] ) ? aiovg_sanitize_url( $_POST['ogv'] ) : '';
 				update_post_meta( $post_id, 'ogv', $ogv );
-				update_post_meta( $post_id, 'ogv_id', attachment_url_to_postid( $ogv, 'video' ) );
+				update_post_meta( $post_id, 'ogv_id', attachment_url_to_postid( $ogv ) );
 
 				$quality_level = isset( $_POST['quality_level'] ) ? sanitize_text_field( $_POST['quality_level'] ) : '';
 				update_post_meta( $post_id, 'quality_level', $quality_level );
@@ -291,8 +291,9 @@ class AIOVG_Admin_Videos {
 					foreach ( $sources as $index => $source ) {
 						if ( ! empty( $source ) && ! empty( $quality_levels[ $index ] ) ) {
 							$values[] = array(
-								'quality' => $quality_levels[ $index ],
-								'src'     => $source
+								'src'     => $source,
+								'src_id'  => attachment_url_to_postid( $source ),  
+								'quality' => $quality_levels[ $index ]								
 							);
 						}
 					}
@@ -364,7 +365,7 @@ class AIOVG_Admin_Videos {
 
 				if ( ! empty( $_POST['image'] ) ) {
 					$image    = aiovg_sanitize_url( $_POST['image'] );
-					$image_id = attachment_url_to_postid( $image, 'image' );
+					$image_id = attachment_url_to_postid( $image );
 				} else {
 					if ( 'youtube' == $type && ! empty( $youtube ) ) {
 						$image = aiovg_get_youtube_image_url( $youtube );
@@ -426,7 +427,7 @@ class AIOVG_Admin_Videos {
 					foreach ( $sources as $key => $source ) {
 						$track = array(
 							'src'     => aiovg_sanitize_url( $source ),
-							'src_id'  => attachment_url_to_postid( $source, 'track' ),  
+							'src_id'  => attachment_url_to_postid( $source ),  
 							'label'   => sanitize_text_field( $_POST['track_label'][ $key ] ),
 							'srclang' => sanitize_text_field( $_POST['track_srclang'][ $key ] )
 						);
@@ -808,7 +809,7 @@ class AIOVG_Admin_Videos {
 		));
 
 		$columns = aiovg_insert_array_after( 'taxonomy-aiovg_tags', $columns, array(
-			'post_meta' => __( 'Additional Info', 'all-in-one-video-gallery' ),
+			'post_meta' => __( 'Stats', 'all-in-one-video-gallery' ),
 			'post_id'   => __( 'ID', 'all-in-one-video-gallery' )
 		));
 

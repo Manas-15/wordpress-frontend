@@ -1,8 +1,0 @@
-0000.041 (R) [notice] Looking for db archive: file name: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-db.gz
-0000.042 (R) [notice] Archive is expected to be size: 288.7 KB: OK
-0000.045 (R) [notice] Looking for plugins archive: file name: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-plugins.zip
-0000.045 (R) [notice] Archive is expected to be size: 25899.5 KB: OK
-0000.046 (R) [notice] Looking for uploads archive: file name: backup_2025-11-24-1800_XDesiHub_bff8c8332e46-uploads.zip
-0000.047 (R) [notice] Archive is expected to be size: 2129.6 KB: OK
-0000.051 (R) [warning] Error: Existing unremoved folders from a previous restore exist (please use the "Delete old folders" button to delete them before trying again): D:\xampp\htdocs\myvideosite/wp-content/updraft/uploads-old
-0000.053 (R) [notice] Restore failed...

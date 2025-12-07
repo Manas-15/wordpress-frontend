@@ -238,10 +238,10 @@
 	inset: 0;
 	z-index: 3;	
 	margin: auto;
-	width: 30%;
-    height: 30%;
-    min-width: 36px;
-    min-height: 36px;
+	width: 33%;
+    height: 33%;
+    min-width: 32px;
+    min-height: 32px;
     max-width: 64px;
     max-height: 64px;
 	fill: #fff;
@@ -249,8 +249,8 @@
 }
 
 .aiovg-svg-icon-locked {
-	min-width: 32px;
-	min-height: 32px;
+	min-width: 24px;
+	min-height: 24px;
 	max-width: 48px;
     max-height: 48px;
 }
@@ -510,6 +510,12 @@
 	margin: 0.75em;
 }
 
+.aiovg-thumbnail-image-left {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: start;
+}
+
 .aiovg-responsive-container {	
 	display: block;
 	position: relative;
@@ -577,24 +583,8 @@ img.aiovg-responsive-element {
 	margin-top: 0.5em;
 }
 
-.aiovg-thumbnail-style-image-left .aiovg-caption {
-	margin: 0;
-	margin-top: 0.75em;
-}
-
 .aiovg-active .aiovg-thumbnail .aiovg-svg-icon-play {
     display: none;
-}
-
-@media only screen and (min-width: 768px) {
-    .aiovg-thumbnail-style-image-left .aiovg-caption {
-		margin: 0;
-		margin-left: 0.75em;
-	}
-
-	.aiovg-thumbnail-style-image-left .aiovg-caption .aiovg-title {
-		margin-top: -0.2em;
-	}
 }
 
 /*----------------------------------------------------------------------------------------------
@@ -804,6 +794,7 @@ img.aiovg-responsive-element {
 	border-bottom: none;
 }
 
+.aiovg-dropdown-list .aiovg-dropdown-item.aiovg-item-active,
 .aiovg-dropdown-list .aiovg-dropdown-item.aiovg-item-selected {
 	background-color: #1e90ff;
 	color: #fff;
@@ -1228,5 +1219,21 @@ aiovg-comment-button button {
 @media only screen and (min-width: 481px) {
 	.aiovg .aiovg-responsive-button {
 		width: auto;
+	}
+}
+
+.aiovg-thumbnail-style-image-left .aiovg-caption {
+	margin: 0;
+	margin-top: 0.75em;
+}
+
+@media only screen and (min-width: 768px) {
+    .aiovg-thumbnail-style-image-left .aiovg-caption {
+		margin: 0;
+		margin-left: 0.75em;
+	}
+
+	.aiovg-thumbnail-style-image-left .aiovg-caption .aiovg-title {
+		margin-top: -0.2em;
 	}
 }

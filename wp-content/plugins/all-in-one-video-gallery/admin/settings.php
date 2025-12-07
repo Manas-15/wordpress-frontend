@@ -312,7 +312,7 @@ class AIOVG_Admin_Settings {
                     'name'              => 'ratio',
                     'label'             => __( 'Height (Ratio)', 'all-in-one-video-gallery' ),
                     'description'       => sprintf(
-						'%s<br /><br /><strong>%s:</strong><br />"56.25" - %s<br />"62.5" - %s<br />"75" - %s<br />"67" - %s<br />"100" - %s<br />"41.7" - %s', 
+						'%s<br /><br /><ul class="aiovg-no-margin"><li><strong>%s:</strong></li><li>"56.25" - %s</li><li>"62.5" - %s</li><li>"75" - %s</li><li>"67" - %s</li><li>"100" - %s</li><li>"41.7" - %s</li></ul>', 
 						__( "In percentage. 1 to 100. Calculate player's height using the ratio value entered.", 'all-in-one-video-gallery' ),
 						__( 'Examples', 'all-in-one-video-gallery' ),
 						__( 'Wide Screen TV', 'all-in-one-video-gallery' ),
@@ -350,7 +350,7 @@ class AIOVG_Admin_Settings {
                     'name'              => 'preload',
                     'label'             => __( 'Preload', 'all-in-one-video-gallery' ),
                     'description'       => sprintf(
-						'%s<br /><br />%s<br />%s<br />%s',
+						'%s<br /><br /><ul class="aiovg-no-margin"><li>%s</li><li>%s</li><li>%s</li></ul>',
 						__( 'Specifies if and how the video should be loaded when the page loads.', 'all-in-one-video-gallery' ),
 						__( '"Auto" - The video should be loaded entirely when the page loads', 'all-in-one-video-gallery' ),
 						__( '"Metadata" - Only metadata should be loaded when the page loads', 'all-in-one-video-gallery' ),
@@ -401,7 +401,7 @@ class AIOVG_Admin_Settings {
                     'name'              => 'hotkeys',
                     'label'             => __( 'Keyboard Hotkeys', 'all-in-one-video-gallery' ),
                     'description'       => sprintf(
-						'%s<br /><br />%s<br />%s<br />%s<br />%s<br />%s<br />%s<br />%s',
+						'%s<br /><br /><ul class="aiovg-no-margin"><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li></ul>',
                         __( 'Check this option to enable keyboard shortcuts to control the player.', 'all-in-one-video-gallery' ),
 						__( '"Spacebar" - Toggles between Play and Pause.', 'all-in-one-video-gallery' ),
 						__( '"Left Arrow" - Rewinds the video.', 'all-in-one-video-gallery' ),
@@ -1303,7 +1303,7 @@ class AIOVG_Admin_Settings {
         $type        = isset( $args['type'] ) ? $args['type'] : 'text';
         $placeholder = empty( $args['placeholder'] ) ? '' : ' placeholder="' . $args['placeholder'] . '"';
 		
-        $html        = sprintf( '<input type="%1$s" class="%2$s-text" id="%3$s[%4$s]" name="%3$s[%4$s]" value="%5$s"%6$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder );
+        $html        = sprintf( '<input type="%1$s" class="%2$s-text widefat" id="%3$s[%4$s]" name="%3$s[%4$s]" value="%5$s"%6$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder );
         $html       .= $this->get_field_description( $args );
 		
         echo $html;		
@@ -1334,7 +1334,7 @@ class AIOVG_Admin_Settings {
         $max         = empty( $args['max'] ) ? '' : ' max="' . $args['max'] . '"';
         $step        = empty( $args['max'] ) ? '' : ' step="' . $args['step'] . '"';
 		
-        $html        = sprintf( '<input type="%1$s" class="%2$s-number" id="%3$s[%4$s]" name="%3$s[%4$s]" value="%5$s"%6$s%7$s%8$s%9$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder, $min, $max, $step );
+        $html        = sprintf( '<input type="%1$s" class="%2$s-number widefat" id="%3$s[%4$s]" name="%3$s[%4$s]" value="%5$s"%6$s%7$s%8$s%9$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder, $min, $max, $step );
         $html       .= $this->get_field_description( $args );
 		
         echo $html;		

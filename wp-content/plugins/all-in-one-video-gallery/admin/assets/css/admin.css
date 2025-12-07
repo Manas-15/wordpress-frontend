@@ -477,7 +477,7 @@
 
 /* Alert */
 .aiovg .aiovg-notice {
-	border-radius: 2px;
+	border-radius: 3px;
 	padding: 1em; 
 }
 
@@ -590,6 +590,14 @@
 
 	.aiovg .aiovg-form-grid {
 		grid-template-columns: repeat( 2, 1fr );
+	}
+}
+
+/* Checkbox & Radio */
+@media screen and (max-width: 782px) {
+	.aiovg input[type="checkbox"], 
+	.aiovg input[type="radio"] {
+		margin-top: 0;
 	}
 }
 
@@ -801,6 +809,7 @@
 }
 
 #aiovg-dashboard .wp-badge {	
+	border-radius: 3px;
 	background: #0073aa url( '../images/logo.png' ) no-repeat top;
 }
 
@@ -998,6 +1007,22 @@
  *	Page: Videos
  *
  *--------------------------------------------------------------------------------------------*/
+.post-type-aiovg_videos .wp-list-table .column-image {
+	width: 80px;
+	text-align: center;
+}
+
+.post-type-aiovg_videos .wp-list-table .column-image img {
+	border-radius: 3px;
+	background-color: #f0f0f0;
+}
+
+.post-type-aiovg_videos .wp-list-table .column-posts,
+.post-type-aiovg_videos .wp-list-table .column-tax_id {
+	width: 100px;
+	text-align: left;
+}
+
 @media screen and (max-width: 1200px) {
 	.post-type-aiovg_videos .wp-list-table th.column-image,
 	.post-type-aiovg_videos .wp-list-table td.image {
@@ -1111,6 +1136,7 @@
  *
  *--------------------------------------------------------------------------------------------*/
 #aiovg-categories-image-wrapper img {
+	border-radius: 3px;
   	max-width: 200px;
 }
 
